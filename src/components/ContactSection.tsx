@@ -1,8 +1,4 @@
-import {
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 import {
   FaFacebookF,
@@ -11,184 +7,131 @@ import {
   FaTelegramPlane,
 } from "react-icons/fa";
 
-export default function ContactSection({
-  profile,
-}: {
-  profile: any;
-}) {
+export default function ContactSection({ profile }: { profile: any }) {
   const telegramLink = profile?.telegram?.startsWith("@")
     ? `https://t.me/${profile.telegram.replace("@", "")}`
     : profile?.telegram || "#";
 
+  const contactCards = [
+    {
+      label: "Email",
+      value: profile?.email,
+      href: profile?.email ? `mailto:${profile.email}` : "#",
+      icon: <Mail size={18} />,
+      color: "from-red-500/20 to-orange-500/10",
+    },
+    {
+      label: "Telegram",
+      value: profile?.telegram,
+      href: telegramLink,
+      icon: <FaTelegramPlane size={18} />,
+      color: "from-sky-500/25 to-cyan-500/10",
+    },
+    {
+      label: "Phone",
+      value: profile?.phone,
+      href: profile?.phone ? `tel:${profile.phone}` : "#",
+      icon: <Phone size={18} />,
+      color: "from-emerald-500/20 to-green-500/10",
+    },
+    {
+      label: "Location",
+      value: profile?.address,
+      href: "#",
+      icon: <MapPin size={18} />,
+      color: "from-violet-500/20 to-purple-500/10",
+    },
+  ].filter((item) => item.value);
+
   return (
     <section id="contact" className="section">
-      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-8 text-white shadow-2xl md:p-12">
+      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-neutral-950 p-8 text-white shadow-2xl md:p-12">
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
 
-        <div className="grid gap-10 md:grid-cols-2 md:items-center">
-
-          {/* LEFT */}
+        <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-white/40">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.25em] text-white/50">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
               Contact
-            </p>
+            </div>
 
-            <h2 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
-              Let's build something amazing together.
+            <h2 className="mt-5 text-4xl font-black leading-tight md:text-5xl">
+              Let’s build a smart digital product together.
             </h2>
 
-            <p className="mt-5 max-w-lg text-base leading-7 text-white/60">
-              Available for software development, web applications,
-              data analytics, research projects, teaching, and
-              technology collaboration.
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/60">
+              Open for full stack development, UI/UX design, data analytics,
+              teaching, and technology collaboration.
             </p>
 
-            {/* SOCIAL */}
-            <div className="mt-8 flex gap-3">
-              {profile?.facebook && (
-                <a
-                  href={profile.facebook}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-blue-400 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:text-white"
-                >
-                  <FaFacebookF size={16} />
-                </a>
-              )}
-
+            <div className="mt-8 flex flex-wrap gap-3">
               {profile?.telegram && (
-                <a
-                  href={telegramLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-sky-400 transition-all duration-300 hover:-translate-y-1 hover:bg-sky-500 hover:text-white"
-                >
-                  <FaTelegramPlane size={16} />
+                <a href={telegramLink} target="_blank" className="social-btn">
+                  <FaTelegramPlane size={15} />
+                  Telegram
                 </a>
               )}
 
               {profile?.github && (
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/70 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
-                >
-                  <FaGithub size={16} />
+                <a href={profile.github} target="_blank" className="social-btn">
+                  <FaGithub size={15} />
+                  GitHub
                 </a>
               )}
 
               {profile?.linkedin && (
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-blue-300 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-600 hover:text-white"
-                >
-                  <FaLinkedinIn size={16} />
+                <a href={profile.linkedin} target="_blank" className="social-btn">
+                  <FaLinkedinIn size={15} />
+                  LinkedIn
+                </a>
+              )}
+
+              {profile?.facebook && (
+                <a href={profile.facebook} target="_blank" className="social-btn">
+                  <FaFacebookF size={15} />
+                  Facebook
                 </a>
               )}
             </div>
           </div>
 
-          {/* RIGHT */}
           <div className="grid gap-4">
-
-            {profile?.email && (
+            {contactCards.map((item) => (
               <a
-                href={`mailto:${profile.email}`}
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.06]"
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07]"
               >
-                <div className="rounded-xl bg-white/5 p-3">
-                  <Mail
-                    size={20}
-                    className="text-white/60 group-hover:text-white"
-                  />
-                </div>
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 transition duration-300 group-hover:opacity-100`}
+                />
 
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-white/40">
-                    Email
-                  </p>
+                <div className="relative flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70 transition group-hover:scale-110 group-hover:text-white">
+                      {item.icon}
+                    </div>
 
-                  <p className="font-semibold text-white/90">
-                    {profile.email}
-                  </p>
-                </div>
-              </a>
-            )}
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-white/40">
+                        {item.label}
+                      </p>
+                      <p className="mt-1 font-semibold text-white/90">
+                        {item.value}
+                      </p>
+                    </div>
+                  </div>
 
-            {profile?.telegram && (
-              <a
-                href={telegramLink}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-sky-500/30 hover:bg-sky-500/10"
-              >
-                <div className="rounded-xl bg-sky-500/10 p-3">
-                  <FaTelegramPlane
+                  <ArrowUpRight
                     size={18}
-                    className="text-sky-400"
+                    className="text-white/30 transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-white"
                   />
-                </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-white/40">
-                    Telegram
-                  </p>
-
-                  <p className="font-semibold text-white/90">
-                    {profile.telegram}
-                  </p>
                 </div>
               </a>
-            )}
-
-            {profile?.phone && (
-              <a
-                href={`tel:${profile.phone}`}
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.06]"
-              >
-                <div className="rounded-xl bg-white/5 p-3">
-                  <Phone
-                    size={20}
-                    className="text-white/60 group-hover:text-white"
-                  />
-                </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-white/40">
-                    Phone
-                  </p>
-
-                  <p className="font-semibold text-white/90">
-                    {profile.phone}
-                  </p>
-                </div>
-              </a>
-            )}
-
-            {profile?.address && (
-              <div className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <div className="rounded-xl bg-white/5 p-3">
-                  <MapPin
-                    size={20}
-                    className="text-white/60"
-                  />
-                </div>
-
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-white/40">
-                    Location
-                  </p>
-
-                  <p className="font-semibold text-white/90">
-                    {profile.address}
-                  </p>
-                </div>
-              </div>
-            )}
+            ))}
           </div>
-
         </div>
       </div>
     </section>
