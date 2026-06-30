@@ -1,0 +1,15 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/skills/route": "app/api/skills/route.js",
+  "/api/upload/route": "app/api/upload/route.js",
+  "/api/activities/route": "app/api/activities/route.js",
+  "/api/study/route": "app/api/study/route.js",
+  "/api/profile/route": "app/api/profile/route.js",
+  "/page": "app/page.js",
+  "/admin/lessons/page": "app/admin/lessons/page.js",
+  "/admin/skills/page": "app/admin/skills/page.js",
+  "/admin/activities/page": "app/admin/activities/page.js",
+  "/admin/dashboard/page": "app/admin/dashboard/page.js",
+  "/admin/study/page": "app/admin/study/page.js",
+  "/admin/profile/page": "app/admin/profile/page.js"
+}

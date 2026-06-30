@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Owner {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Profile {
+  id        Int      @id @default(autoincrement())
+  name      String
+  title     String
+  bio       String
+  email     String
+  phone     String?
+  telegram  String?
+  address   String?
+  image     String?
+  facebook  String?
+  linkedin  String?
+  github    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Activity {
+  id          Int      @id @default(autoincrement())
+  name        String
+  eventType   String   @default("Others")
+  description String
+  eventDate   DateTime
+  address     String
+  coverImage  String?
+  albumImages String?
+  createdAt   DateTime @default(now())
+}
+
+model Study {
+  id          Int      @id @default(autoincrement())
+  school      String
+  degree      String
+  description String
+  startYear   String
+  endYear     String?
+  logo        String?
+  link        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  company     String
+  position    String
+  description String
+  startDate   String
+  endDate     String?
+  current     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Skill {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String
+  icon      String?
+  level     Int      @default(80)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  techStack   String
+  image       String?
+  images      String?
+  github      String?
+  demo        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Lesson {
+  id          Int          @id @default(autoincrement())
+  subject     String
+  category    String
+  description String
+  code        String?
+  files       LessonFile[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model LessonFile {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  fileUrl     String
+  lessonId    Int
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+}

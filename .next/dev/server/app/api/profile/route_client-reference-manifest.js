@@ -1,0 +1,1 @@
+globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/api/profile/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"D:\\Document\\My_Data\\chhatith-fullstack-portfolio-cms\\src\\app\\api\\profile\\route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};
